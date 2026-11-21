@@ -1,6 +1,6 @@
 # Verified Semidefinite Programming in Rust
 
-This branch contains a [Verus](https://github.com/verus-lang/verus) verification of the SDP solver on the `main` branch. Verus checks the solver's routines against their mathematical specifications, from the linear algebra up to the reported residuals.
+This branch contains a [Verus](https://github.com/verus-lang/verus) verification of the SDP solver on the [`main` branch](https://github.com/PHart3/convopt-rust/tree/main). Verus checks the solver's routines against their mathematical specifications, from the linear algebra up to the reported residuals.
 
 ## Relation to `main`
 
@@ -57,7 +57,9 @@ With Verus 0.2026.08.23 installed, run from the repository root:
 verus src/lib.rs --crate-type=lib --edition=2024 -V no-solver-version-check
 ```
 
-The last full run reported 1055 verified items and 0 errors. The flag skips Verus's Z3 version check, which fails on the version string of the bundled Z3.
+The final option skips an exact version check. The Z3 binary used here reports `4.16.0` with a build hash, and Verus expects just `4.16.0`.
+
+On our personal Ubuntu, the last full Verus run took under 15 seconds, reporting 1043 verified items and 0 errors.
 
 The solver still builds and runs as ordinary Rust:
 
