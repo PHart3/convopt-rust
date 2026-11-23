@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 // runner for sdp solver
 
 use convopt_rust::sdp::*;
