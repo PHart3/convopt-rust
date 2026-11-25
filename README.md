@@ -49,6 +49,8 @@ The trusted base consists of the exact-real model, a few contracts for standard 
 
 The Markdown files at the root are described under [How it was built](#how-it-was-built).
 
+**Note:** If you only want the verified Jacobi eigensolver, look at [`src/lin_alg/jacobi.rs`](src/lin_alg/jacobi.rs). It contains both pivoting variants (`jacobi_eigen_cach` and `jacobi_eigen_cyc`) along with the wrappers `poseigendecomp` and `negeigendecomp`. Their specifications and lemmas are in `jacobi_spec.rs`, `eigen_spec.rs`, and `spectral_spec.rs` in the same directory. The module also depends on the `SymMatrix` type from `sym_matrix.rs`, on the trusted model in `src/trusted.rs`, and on the real-arithmetic lemmas in `src/real_spec.rs`. Because these files import much of the rest of `src/lin_alg/`, the simplest way to reuse the eigensolver is to copy that whole directory along with `src/trusted.rs` and `src/real_spec.rs`.
+
 ## Checking the proofs
 
 With Verus 0.2026.08.23 installed, run from the repository root:
