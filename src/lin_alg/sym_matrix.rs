@@ -6,7 +6,7 @@ pub type SymMatrix = Vector;
 /// Relative diagonal shift used by the PSD check.
 pub const PSD_TOL: f64 = 1e-9;
 
-// max diagonal of a symmetric matrix
+// max diagonal element of a symmetric matrix
 pub fn max_diag_sym(mat : &SymMatrix, dim : usize) -> f64 {
     let mut max : f64 = mat.first().unwrap_or(&0.0).abs();
     for i in 1..dim {
@@ -358,7 +358,7 @@ pub fn diag_scale_gram(d : &Vector, q : &Matrix) -> SymMatrix {
     result
 }
 
-// LDLT decomposition of a symmetric positive definite matrix
+// LDLT decomposition of a positive definite matrix
 pub fn ldlt_decomp(mat : &SymMatrix, dim : usize) -> Option<(LowTriMatrix, Vector)> {
     let (mut l, mut d) : (LowTriMatrix, Vector) = (ident_mat_low_tri(dim), Vec::with_capacity(dim));
     let mut sum;
@@ -464,7 +464,7 @@ pub fn back_subst(mat : &LowTriMatrix, vect : &mut [f64]) -> Vector {
     solution
 }
 
-// substitution solver for symmetric positive definite matrix
+// substitution solver for positive definite matrix
 pub fn pos_def_solver(mat : &SymMatrix, vect : &mut [f64]) -> Vector {
     let Some((l, d)) = ldlt_decomp(mat, vect.len()) else { panic!("ldlt_decomp: given matrix is not positive definite"); };
     let sol1 = forw_subst(&l, vect);
@@ -472,7 +472,7 @@ pub fn pos_def_solver(mat : &SymMatrix, vect : &mut [f64]) -> Vector {
     back_subst(&l, &mut sol2)
 }
 
-// solver for block-diagonal symmetric positive definite matrix (A, 0.5*I)
+// solver for block-diagonal positive definite matrix (A, 0.5*I)
 pub fn pos_def_solver_upperleft(mat : &SymMatrix, vect : &mut Vector, id_len : usize) -> Vector {
     let ul_len = vect.len() - id_len;
     let mut result = pos_def_solver(mat, &mut vect[..ul_len]);
