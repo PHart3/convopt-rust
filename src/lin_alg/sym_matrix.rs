@@ -4,7 +4,7 @@ pub use crate::lin_alg::matrix::*;
 pub type SymMatrix = Vector;
 
 /// Relative diagonal shift used by the PSD check.
-pub const PSD_TOL: f64 = 1e-9;
+const PSD_TOL: f64 = 1e-9;
 
 // max diagonal element of a symmetric matrix
 pub fn max_diag_sym(mat : &SymMatrix, dim : usize) -> f64 {
@@ -108,7 +108,7 @@ pub fn scale_off_diag(s : f64, dim : usize, mat : &mut SymMatrix) -> &mut SymMat
 }
 
 // returns outer product of a vector with itself
-pub fn outer_prod_single(vect : &Vector) -> SymMatrix {
+fn outer_prod_single(vect : &Vector) -> SymMatrix {
     let mut result = Vec::new();
     let dim = vect.len();
     for c in 0..dim {
@@ -120,7 +120,7 @@ pub fn outer_prod_single(vect : &Vector) -> SymMatrix {
 }
 
 // returns outer product of a scaled vector sv with v
-pub fn outer_prod_single_scale(s : f64, vect : &Vector) -> SymMatrix {
+fn outer_prod_single_scale(s : f64, vect : &Vector) -> SymMatrix {
     let mut result = Vec::new();
     let dim = vect.len();
     for c in 0..dim {
@@ -359,7 +359,7 @@ pub fn diag_scale_gram(d : &Vector, q : &Matrix) -> SymMatrix {
 }
 
 // LDLT decomposition of a positive definite matrix
-pub fn ldlt_decomp(mat : &SymMatrix, dim : usize) -> Option<(LowTriMatrix, Vector)> {
+fn ldlt_decomp(mat : &SymMatrix, dim : usize) -> Option<(LowTriMatrix, Vector)> {
     let (mut l, mut d) : (LowTriMatrix, Vector) = (ident_mat_low_tri(dim), Vec::with_capacity(dim));
     let mut sum;
     for i in 0..dim {
@@ -413,7 +413,7 @@ pub fn psd_block_check(mat : &SymMatrix, blocks : &Vec<(usize, usize)>) -> bool 
 }
 
 // solver for diagonal linear system Dx = b
-pub fn diag_solver(diag : &Vector, vect : &Vector) -> Vector {
+fn diag_solver(diag : &Vector, vect : &Vector) -> Vector {
     let mut solution = Vec::new();
     let scale = diag.iter().map(|x| x.abs()).fold(0.0, f64::max).max(1.0);
     for (v, d) in vect.iter().zip(diag.iter()) {
@@ -427,7 +427,7 @@ pub fn diag_solver(diag : &Vector, vect : &Vector) -> Vector {
 
 // substitution solvers for full-rank triangular linear systems Ax = b
 
-pub fn forw_subst(mat : &LowTriMatrix, vect : &mut [f64]) -> Vector {
+fn forw_subst(mat : &LowTriMatrix, vect : &mut [f64]) -> Vector {
     let dim = vect.len();
     let mut solution = Vec::with_capacity(dim);
     let mut d : f64;
@@ -446,7 +446,7 @@ pub fn forw_subst(mat : &LowTriMatrix, vect : &mut [f64]) -> Vector {
 }
 
 // here we implicitly treat a given lower triangular matrix as its (upper triangular) transpose
-pub fn back_subst(mat : &LowTriMatrix, vect : &mut [f64]) -> Vector {
+fn back_subst(mat : &LowTriMatrix, vect : &mut [f64]) -> Vector {
     let dim = vect.len();
     let mut solution = vec![0.0; dim];
     let mut d : f64;
@@ -465,7 +465,7 @@ pub fn back_subst(mat : &LowTriMatrix, vect : &mut [f64]) -> Vector {
 }
 
 // substitution solver for positive definite matrix
-pub fn pos_def_solver(mat : &SymMatrix, vect : &mut [f64]) -> Vector {
+fn pos_def_solver(mat : &SymMatrix, vect : &mut [f64]) -> Vector {
     let Some((l, d)) = ldlt_decomp(mat, vect.len()) else { panic!("ldlt_decomp: given matrix is not positive definite"); };
     let sol1 = forw_subst(&l, vect);
     let mut sol2 = diag_solver(&d, &sol1);

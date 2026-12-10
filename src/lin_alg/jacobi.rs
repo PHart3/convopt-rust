@@ -3,13 +3,13 @@
 // and store eigenvalues in L and corresponding eigenvectors in Q.
 
 /// Relative stopping tolerance of both Jacobi eigensolvers.
-pub const JACOBI_TOL: f64 = 1e-12;
+const JACOBI_TOL: f64 = 1e-12;
 
 /// Relative tolerance for retaining the nonnegative spectral part.
-pub const NONNEG_EIG_TOL: f64 = 1e-9;
+const NONNEG_EIG_TOL: f64 = 1e-9;
 
 /// Relative cutoff for retaining the negative spectral part.
-pub const NEG_EIG_TOL: f64 = 1e-8;
+const NEG_EIG_TOL: f64 = 1e-8;
 
 // Jacobi rotation subroutine (where orth stores the eventual eigenvectors)
 fn jacobi_rot<'a>(mat : &'a mut SymMatrix, orth : &'a mut Matrix, dim : usize, k : usize, j : usize) ->
@@ -71,7 +71,7 @@ fn index_max_in_col(a : &SymMatrix, col : usize) -> usize {
 
 const MAX_SWEEPS: usize = 50;
 
-pub fn jacobi_eigen_cach(a : &mut SymMatrix, dim : usize) -> (Vector, Matrix) {
+fn jacobi_eigen_cach(a : &mut SymMatrix, dim : usize) -> (Vector, Matrix) {
     if dim == 1 {
 	return (vec![a[0]], vec![1.0]);
     }
@@ -166,7 +166,7 @@ pub fn jacobi_eigen_cach(a : &mut SymMatrix, dim : usize) -> (Vector, Matrix) {
 }
 
 // second Jacobi variant, with each sweep taking cubic worst-case time by cyclically moving through columns
-pub fn jacobi_eigen_cyc(a : &mut SymMatrix, dim : usize) -> (Vector, Matrix) {
+fn jacobi_eigen_cyc(a : &mut SymMatrix, dim : usize) -> (Vector, Matrix) {
     if dim == 1 {
 	return (vec![a[0]], vec![1.0]);
     }

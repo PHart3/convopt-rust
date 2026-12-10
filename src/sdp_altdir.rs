@@ -5,12 +5,12 @@ use crate::sdp::*;
 const TOTAL_STEPS: usize = 5000;
 
 /// Relative residual tolerance for the regularized Gram solve.
-pub const GRAM_RESID_TOL: f64 = 1e-9;
+const GRAM_RESID_TOL: f64 = 1e-9;
 
 // Accuracy thresholds for the three stagnation counts.
-pub const STAG_TOL1: f64 = 1e-5;
-pub const STAG_TOL2: f64 = 1e-4;
-pub const STAG_TOL3: f64 = 1e-3;
+const STAG_TOL1: f64 = 1e-5;
+const STAG_TOL2: f64 = 1e-4;
+const STAG_TOL3: f64 = 1e-3;
 
 // the alternating direction dual augmented Lagrangian method
 pub fn sdpad(sdp : &SDP, check_constraints : bool, jac_variant : &JacobiVariant) -> (Vec<SymMatrix>, f64) {

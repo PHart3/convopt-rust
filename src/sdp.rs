@@ -50,7 +50,7 @@ fn matrixsym_flatten(mat : &MatrixSym) -> Matrix {
 
 // takes a boolean flag "check_constraints" to decide whether to
 // run Gaussian elimination on dense constraint matrix
-pub fn sdp_to_standard(sdp : &SDP, check_constraints : bool) ->
+pub(crate) fn sdp_to_standard(sdp : &SDP, check_constraints : bool) ->
     (SymMatrix, (Matrix, Vec<(usize, usize)>), Vector, usize, Vec<usize>, Vec<usize>)
 {
     if sdp.lmi.is_empty() {
