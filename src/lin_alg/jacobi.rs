@@ -451,7 +451,7 @@ pub proof fn lemma_jacobi_tol_default()
 // off-diagonal part of B below the stopping threshold; see eigen_spec.rs. Each rotation pivots
 // on the position of maximal off-diagonal magnitude, found through the per-column cache
 // `maxima`; aborts if MAX_SWEEPS sweeps worth of rotations do not reach the threshold)
-pub fn jacobi_eigen_cach(a: &mut SymMatrix, dim: usize) -> (res: (Vector, Matrix))
+pub(crate) fn jacobi_eigen_cach(a: &mut SymMatrix, dim: usize) -> (res: (Vector, Matrix))
     requires
         dim >= 1,
         dim_fits(dim as int),
@@ -748,7 +748,7 @@ pub fn jacobi_eigen_cach(a: &mut SymMatrix, dim: usize) -> (res: (Vector, Matrix
 // (same contract as `jacobi_eigen_cach`; each sweep visits the pairs (j, k), j < k, in
 // column-cyclic order (`visits_each_pair_once`) and rotates at every nonzero one; the stopping
 // test scans all off-diagonal entries for the maximal magnitude)
-pub fn jacobi_eigen_cyc(a: &mut SymMatrix, dim: usize) -> (res: (Vector, Matrix))
+fn jacobi_eigen_cyc(a: &mut SymMatrix, dim: usize) -> (res: (Vector, Matrix))
     requires
         dim >= 1,
         dim_fits(dim as int),

@@ -1383,7 +1383,7 @@ fn stack_blocks(blocks: &Vec<(Matrix, Vector)>, total_size: usize) -> (res: (Mat
 // takes a boolean flag "check_constraints" to decide whether to
 // run Gaussian elimination on dense constraint matrix
 // (contract: `std_form_single_ok` without LMIs, `std_form_lmi_ok` with LMIs)
-pub fn sdp_to_standard(sdp: &SDP, check_constraints: bool)
+pub(crate) fn sdp_to_standard(sdp: &SDP, check_constraints: bool)
     -> (res: (SymMatrix, (Matrix, Vec<(usize, usize)>), Vector, usize, Vec<usize>, Vec<usize>))
     requires
         sdp.lmi@.len() == 0 ==> sdp_single_input_ok(sdp)

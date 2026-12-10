@@ -476,7 +476,7 @@ pub fn scale_off_diag(s: f64, dim: usize, mat: &mut SymMatrix) -> (result: &mut 
 }
 
 // returns outer product of a vector with itself
-pub fn outer_prod_single(vect: &Vector) -> (result: SymMatrix)
+fn outer_prod_single(vect: &Vector) -> (result: SymMatrix)
     ensures
         result@.len() == pk_len(vect@.len() as int),
         forall|r: int, c: int| 0 <= r <= c < vect@.len()
@@ -519,7 +519,7 @@ pub fn outer_prod_single(vect: &Vector) -> (result: SymMatrix)
 }
 
 // returns outer product of a scaled vector sv with v
-pub fn outer_prod_single_scale(s: f64, vect: &Vector) -> (result: SymMatrix)
+fn outer_prod_single_scale(s: f64, vect: &Vector) -> (result: SymMatrix)
     ensures
         result@.len() == pk_len(vect@.len() as int),
         forall|r: int, c: int| 0 <= r <= c < vect@.len()
@@ -2215,7 +2215,7 @@ pub(crate) fn pivot_scale(mat: &[f64]) -> (scale: f64)
 
 // solver for diagonal linear system Dx = b
 // (aborts when some diagonal entry is below TOL times the pivot scale)
-pub fn diag_solver(diag: &Vector, vect: &Vector) -> (solution: Vector)
+fn diag_solver(diag: &Vector, vect: &Vector) -> (solution: Vector)
     requires
         diag@.len() == vect@.len(),
     ensures
@@ -2267,7 +2267,7 @@ pub fn diag_solver(diag: &Vector, vect: &Vector) -> (solution: Vector)
 // on return, every diagonal entry satisfies the pivot condition and the
 // solution solves the system exactly in the real model)
 
-pub fn forw_subst(mat: &LowTriMatrix, vect: &mut [f64]) -> (solution: Vector)
+fn forw_subst(mat: &LowTriMatrix, vect: &mut [f64]) -> (solution: Vector)
     requires
         dim_fits(old(vect)@.len() as int),
         mat@.len() >= old(vect)@.len() * (old(vect)@.len() + 1) / 2,
@@ -2372,7 +2372,7 @@ pub fn forw_subst(mat: &LowTriMatrix, vect: &mut [f64]) -> (solution: Vector)
 }
 
 // here we implicitly treat a given lower triangular matrix as its (upper triangular) transpose
-pub fn back_subst(mat: &LowTriMatrix, vect: &mut [f64]) -> (solution: Vector)
+fn back_subst(mat: &LowTriMatrix, vect: &mut [f64]) -> (solution: Vector)
     requires
         dim_fits(old(vect)@.len() as int),
         mat@.len() >= old(vect)@.len() * (old(vect)@.len() + 1) / 2,
@@ -2485,7 +2485,7 @@ pub fn back_subst(mat: &LowTriMatrix, vect: &mut [f64]) -> (solution: Vector)
 // LDLT decomposition of a symmetric positive definite matrix
 // (returns None when a pivot falls below TOL times max(max |A_ii|, 1); on Some((l, d)),
 // l is unit lower-triangular, every pivot is at least that threshold, and L D L^T = A)
-pub fn ldlt_decomp(mat: &SymMatrix, dim: usize) -> (result: Option<(LowTriMatrix, Vector)>)
+fn ldlt_decomp(mat: &SymMatrix, dim: usize) -> (result: Option<(LowTriMatrix, Vector)>)
     requires
         dim_fits(dim as int),
         mat@.len() >= pk_len(dim as int),
@@ -2646,7 +2646,7 @@ pub fn ldlt_decomp(mat: &SymMatrix, dim: usize) -> (result: Option<(LowTriMatrix
 
 // substitution solver for symmetric positive definite matrix
 // (aborts when the LDLT factorization fails; on return A x = b exactly in the real model)
-pub fn pos_def_solver(mat: &SymMatrix, vect: &mut [f64]) -> (solution: Vector)
+fn pos_def_solver(mat: &SymMatrix, vect: &mut [f64]) -> (solution: Vector)
     requires
         dim_fits(old(vect)@.len() as int),
         mat@.len() >= pk_len(old(vect)@.len() as int),
